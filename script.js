@@ -1,47 +1,76 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
-    // التعامل مع شاشة التحميل (Preloader)
+
     const preloader = document.getElementById('preloader');
-    
-    // إخفاء الشاشة عند اكتمال تحميل الصفحة
-    window.addEventListener('load', () => {
-        preloader.classList.add('hide');
-    });
-
-    // تأثير الانتقال عند الضغط على الروابط
-    const links = document.querySelectorAll('a');
-    
-    links.forEach(link => {
-        link.addEventListener('click', function(e) {
-            const href = this.getAttribute('href');
-            
-            // التحقق مما إذا كان الرابط داخلياً وليس مجرد سكرول في نفس الصفحة
-            // نستثني الروابط التي تبدأ بـ # (مثل #about) إلا إذا كنا ننتقل لصفحة أخرى
-            const isAnchor = href.startsWith('#');
-            const isExternal = href.startsWith('http') && !href.includes(window.location.hostname);
-            
-            if (!isAnchor && !isExternal && href !== '#') {
-                e.preventDefault(); // منع الانتقال الفوري
-                preloader.classList.remove('hide'); // إظهار شاشة التحميل
-                
-                // الانتقال بعد مهلة بسيطة لظهور التأثير
-                setTimeout(() => {
-                    window.location.href = href;
-                }, 500);
-            }
+    if (preloader) {
+        window.addEventListener('load', function() {
+            preloader.classList.add('hide');
         });
-    });
+        setTimeout(function() {
+            preloader.classList.add('hide');
+        }, 1500);
+    }
 
-    // تفعيل القائمة الجانبية في الموبايل
     const burger = document.getElementById('burger');
     const nav = document.getElementById('navLinks');
-    const navLinks = document.querySelectorAll('.nav-links li');
 
-    burger.addEventListener('click', () => {
-        // تبديل الكلاس لظهور القائمة
-        nav.classList.toggle('nav-active');
+    if (burger && nav) {
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('nav-active');
+            burger.classList.toggle('toggle');
+        });
 
-        // تحريك خطوط البرجر
-        burger.classList.toggle('toggle');
+        document.querySelectorAll('.nav-links li a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('nav-active');
+                burger.classList.remove('toggle');
+            });
+        });
+    }
+
+    // انيميشنات
+    document.querySelectorAll('.service-card, .cert-card, .mv-card, .client-card').forEach(el => {
+        el.classList.add('fade-up');
     });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-in');
+            }
+        });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-up, .col-image, .col-text, .section-title').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Counter
+    function animateCounter(el) {
+        const target = parseInt(el.getAttribute('data-target'));
+        const step = target / (2000 / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+                el.textContent = target;
+                clearInterval(timer);
+            } else {
+                el.textContent = Math.floor(current);
+            }
+        }, 16);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                counterObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter').forEach(el => {
+        counterObserver.observe(el);
+    });
+
 });

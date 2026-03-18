@@ -51,6 +51,25 @@ ul {
     background-color: var(--secondary-color);
     color: var(--white);
     border: 2px solid var(--white);
+    animation: pulse-btn 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-btn {
+    0% { 
+        box-shadow: 0 0 0 0 rgba(45, 155, 90, 0.9),
+                    0 0 0 0 rgba(255, 255, 255, 0.5);
+        transform: scale(1);
+    }
+    50% { 
+        box-shadow: 0 0 0 15px rgba(45, 155, 90, 0),
+                    0 0 0 8px rgba(255, 255, 255, 0);
+        transform: scale(1.05);
+    }
+    100% { 
+        box-shadow: 0 0 0 0 rgba(45, 155, 90, 0),
+                    0 0 0 0 rgba(255, 255, 255, 0);
+        transform: scale(1);
+    }
 }
 
 .btn-primary:hover {
@@ -106,6 +125,7 @@ ul {
 .burger {
     display: none;
     cursor: pointer;
+    z-index: 1001;
 }
 
 .burger div {
@@ -506,7 +526,451 @@ ul {
         text-align: center;
     }
 }
+/* قسم العملاء */
+.clients-section {
+    background-color: var(--light-bg);
+    padding: 80px 0;
+}
 
+.clients-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 20px;
+    align-items: center;
+}
+
+.client-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 25px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    min-height: 110px;
+    position: relative;
+    border: 2px solid #e8f5ee;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    overflow: hidden;
+}
+
+.client-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(45,155,90,0.08), transparent);
+    transition: 0.5s;
+}
+
+.client-card:hover::before {
+    left: 100%;
+}
+
+.client-card:hover {
+    border-color: var(--secondary-color);
+    box-shadow: 0 8px 25px rgba(45,155,90,0.15);
+    transform: translateY(-5px);
+}
+
+.client-logo-placeholder {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.client-logo-placeholder img {
+    width: 140px;
+    height: 70px;
+    object-fit: contain;
+    display: block;
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: var(--transition);
+}
+
+.client-card:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+@media screen and (max-width: 768px) {
+    .clients-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .client-card {
+        min-height: 85px;
+        padding: 15px 10px;
+    }
+
+    .client-logo-placeholder img {
+        width: 85px;
+        height: 45px;
+    }
+}
+/* قسم الشهادات والتراخيص */
+.certs-section {
+    background-color: var(--white);
+}
+
+.certs-subtitle {
+    text-align: center;
+    color: #666;
+    margin-top: -30px;
+    margin-bottom: 50px;
+    font-size: 1rem;
+}
+
+.certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.cert-card {
+    background: var(--light-bg);
+    border-radius: 14px;
+    padding: 35px 25px 25px;
+    text-align: center;
+    border: 1px solid #d4eddf;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cert-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+
+.cert-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(13,59,46,0.12);
+    background: var(--white);
+}
+
+.cert-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    transition: var(--transition);
+}
+
+.cert-card:hover .cert-icon {
+    background: var(--secondary-color);
+}
+
+.cert-icon i {
+    font-size: 1.8rem;
+    color: var(--white);
+}
+
+.cert-card h4 {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.cert-card p {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    flex: 1;
+}
+
+.cert-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    gap: 10px;
+}
+
+.cert-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--secondary-color);
+    color: var(--white);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.cert-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--primary-color);
+    border: 1.5px solid var(--primary-color);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: var(--transition);
+    text-decoration: none;
+    font-family: 'Tajawal', sans-serif;
+}
+
+.cert-btn:hover {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.cert-btn i {
+    color: #e74c3c;
+    font-size: 0.85rem;
+}
+
+.cert-btn:hover i {
+    color: #ff6b6b;
+}
+/* انيميشن من نحن */
+.col-image {
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.col-text {
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.col-image.animate-in,
+.col-text.animate-in {
+    opacity: 1;
+    transform: translateX(0);
+}
+/* ===== انيميشنات احترافية ===== */
+
+/* Reveal Text */
+.section-title {
+    overflow: hidden;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+    transition: width 0.8s ease;
+}
+
+.section-title.animate-in::after {
+    width: 100%;
+}
+
+/* Fade Up للعناصر */
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-up.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger delays */
+.fade-up:nth-child(1) { transition-delay: 0.1s; }
+.fade-up:nth-child(2) { transition-delay: 0.2s; }
+.fade-up:nth-child(3) { transition-delay: 0.3s; }
+.fade-up:nth-child(4) { transition-delay: 0.4s; }
+.fade-up:nth-child(5) { transition-delay: 0.5s; }
+.fade-up:nth-child(6) { transition-delay: 0.6s; }
+.fade-up:nth-child(7) { transition-delay: 0.7s; }
+.fade-up:nth-child(8) { transition-delay: 0.8s; }
+
+/* Magnetic Button */
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.btn-primary:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Morphing Border للبطاقات */
+.service-card, .cert-card, .mv-card {
+    position: relative;
+}
+
+.service-card::after, .mv-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid transparent;
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.service-card:hover::after, .mv-card:hover::after {
+    opacity: 1;
+}
+/* زر واتساب عائم */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9000;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    animation: whatsapp-pulse 2s ease-in-out infinite;
+    transition: transform 0.3s ease;
+    text-decoration: none;
+}
+
+.whatsapp-float i {
+    font-size: 2rem;
+    color: #fff;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    animation: none;
+    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-tooltip {
+    position: absolute;
+    right: 70px;
+    background: #fff;
+    color: #0d3b2e;
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.3s ease;
+    font-family: 'Tajawal', sans-serif;
+    border: 2px solid #25D366;
+}
+
+.whatsapp-tooltip::after {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-left-color: #25D366;
+}
+
+.whatsapp-float:hover .whatsapp-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+@keyframes whatsapp-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    50% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+@media screen and (max-width: 768px) {
+    .whatsapp-float {
+        width: 55px;
+        height: 55px;
+        bottom: 20px;
+        right: 20px;
+        animation: whatsapp-mobile 2s ease-in-out infinite;
+    }
+
+    .whatsapp-float i {
+        font-size: 1.8rem;
+    }
+
+.whatsapp-tooltip {
+    display: block;
+    opacity: 1;
+    transform: translateX(0);
+    animation: tooltip-pulse 2s ease-in-out infinite;
+}
+
+@keyframes tooltip-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+}
+
+@keyframes whatsapp-mobile {
+    0%, 100% { 
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8);
+        transform: scale(1);
+        opacity: 1;
+    }
+    40% { 
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+        transform: scale(1.1);
+        opacity: 1;
+    }
+    60% {
+        opacity: 0.3;
+        transform: scale(0.95);
+    }
+    80% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
 /* شاشة التحميل */
 #preloader {
     position: fixed;

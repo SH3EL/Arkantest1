@@ -21,6 +21,15 @@
     <div id="preloader">
         <img src="SIgn.png" alt="جاري التحميل...">
     </div>
+    <script>
+        window.addEventListener('load', function() {
+            document.getElementById('preloader').classList.add('hide');
+        });
+        setTimeout(function() {
+            var p = document.getElementById('preloader');
+            if (p) p.classList.add('hide');
+        }, 1500);
+    </script>
 
     <!-- الهيدر -->
     <header class="header">
@@ -32,12 +41,14 @@
                 </a>
             </div>
             <nav class="navbar">
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html">الرئيسية</a></li>
-                    <li><a href="index.html#about">من نحن</a></li>
-                    <li><a href="index.html#services">خدماتنا</a></li>
-                    <li><a href="contact.html" class="active">تواصل معنا</a></li>
-                </ul>
+<ul class="nav-links" id="navLinks">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="index.html#about">من نحن</a></li>
+    <li><a href="index.html#services">خدماتنا</a></li>
+    <li><a href="index.html#clients">عملاؤنا</a></li>
+    <li><a href="index.html#certs">شهاداتنا</a></li>
+    <li><a href="contact.html" class="active">تواصل معنا</a></li>
+</ul>
                 <div class="burger" id="burger">
                     <div class="line1"></div>
                     <div class="line2"></div>
@@ -56,7 +67,7 @@
     </section>
 
     <!-- قسم التواصل -->
-    <section class="section contact-section">
+<section class="section contact-section">
         <div class="container">
             <div class="contact-wrapper">
 
@@ -65,15 +76,15 @@
                     <h3>بيانات التواصل</h3>
                     <div class="info-item">
                         <i class="fas fa-map-marker-alt"></i>
-                        <p>الرياض، المملكة العربية السعودية، شارع الملك فهد</p>
+                        <p>الرياض، المملكة العربية السعودية، حي الشهداء - شارع محمد علي نجاح</p>
                     </div>
                     <div class="info-item">
                         <i class="fas fa-phone-alt"></i>
-                        <p>+966 50 123 4567</p>
+                        <p dir="ltr">+966 50 930 0090</p>
                     </div>
                     <div class="info-item">
                         <i class="fas fa-envelope"></i>
-                        <p>contact@arkanlex.com</p>
+                        <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5d3e3233293c3e291d3c2f363c33313825733e3230">[email&#160;protected]</a></p>
                     </div>
 
                     <!-- خريطة Google Maps -->
@@ -124,24 +135,26 @@
                 </div>
                 <div class="footer-col">
                     <h3>روابط سريعة</h3>
-                    <ul>
-                        <li><a href="index.html">الرئيسية</a></li>
-                        <li><a href="index.html#services">الخدمات</a></li>
-                        <li><a href="contact.html">اتصل بنا</a></li>
-                    </ul>
+<ul>
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="index.html#services">الخدمات</a></li>
+    <li><a href="index.html#clients">عملاؤنا</a></li>
+    <li><a href="index.html#certs">شهاداتنا</a></li>
+    <li><a href="contact.html">اتصل بنا</a></li>
+</ul>
                 </div>
                 <div class="footer-col">
                     <h3>تواصل معنا</h3>
-                    <p><i class="fas fa-phone"></i> 966-50-000-0000+</p>
-                    <p><i class="fas fa-envelope"></i> info@arkanlex.com</p>
+                    <p><i class="fas fa-phone"></i> <span dir="ltr">+966 50 930 0090</span></p>
+                    <p><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bfd6d1d9d0ffdecdd4ded1d3dac791dcd0d2">[email&#160;protected]</a></p>
                 </div>
-            </div>
-            <div class="copyright">
-                <p>جميع الحقوق محفوظة &copy; 2024 أركان ليكس</p>
-            </div>
-        </div>
+</div>
     </footer>
-
     <script src="script.js"></script>
+    <!-- زر واتساب عائم -->
+<a href="https://wa.me/966509300090" target="_blank" class="whatsapp-float">
+    <div class="whatsapp-tooltip">راسلنا الآن 💬</div>
+    <i class="fab fa-whatsapp"></i>
+</a>
 </body>
 </html>
